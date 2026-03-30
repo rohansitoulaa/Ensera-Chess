@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model PlayerRating {
+  id          String   @id @default(cuid())
+  instanceId  String
+  userId      String
+  rating      Int      @default(1200)
+  gamesPlayed Int      @default(0)
+  wins        Int      @default(0)
+  losses      Int      @default(0)
+  draws       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([instanceId, userId])
+  @@index([userId])
+}
+
+model GameRecord {
+  id           String   @id @default(cuid())
+  instanceId   String
+  userId       String
+  result       String   // "win", "loss", "draw"
+  playerColor  String   // "w" or "b"
+  finalFen     String
+  moves        String   // space-separated move list
+  moveCount    Int
+  aiDepth      Int
+  ratingBefore Int
+  ratingAfter  Int
+  duration     Int?     // seconds
+  createdAt    DateTime @default(now())
+
+  @@index([instanceId, userId])
+  @@index([userId, createdAt])
+}
+
+model ActiveGame {
+  id          String   @id @default(cuid())
+  instanceId  String
+  userId      String
+  fen         String
+  playerColor String   @default("w")
+  moves       String   @default("")
+  startedAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([instanceId, userId])
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320">
+  <rect width="640" height="320" fill="#18181b"/>
+  <g transform="translate(200,40)">
+    <rect x="0" y="0" width="60" height="60" fill="#a1a1aa"/>
+    <rect x="60" y="0" width="60" height="60" fill="#52525b"/>
+    <rect x="120" y="0" width="60" height="60" fill="#a1a1aa"/>
+    <rect x="180" y="0" width="60" height="60" fill="#52525b"/>
+    <rect x="0" y="60" width="60" height="60" fill="#52525b"/>
+    <rect x="60" y="60" width="60" height="60" fill="#a1a1aa"/>
+    <rect x="120" y="60" width="60" height="60" fill="#52525b"/>
+    <rect x="180" y="60" width="60" height="60" fill="#a1a1aa"/>
+    <rect x="0" y="120" width="60" height="60" fill="#a1a1aa"/>
+    <rect x="60" y="120" width="60" height="60" fill="#52525b"/>
+    <rect x="120" y="120" width="60" height="60" fill="#a1a1aa"/>
+    <rect x="180" y="120" width="60" height="60" fill="#52525b"/>
+    <rect x="0" y="180" width="60" height="60" fill="#52525b"/>
+    <rect x="60" y="180" width="60" height="60" fill="#a1a1aa"/>
+    <rect x="120" y="180" width="60" height="60" fill="#52525b"/>
+    <rect x="180" y="180" width="60" height="60" fill="#a1a1aa"/>
+  </g>
+  <text x="320" y="300" font-size="24" text-anchor="middle" fill="#71717a" font-family="sans-serif">Ensera Chess</text>
+</svg>

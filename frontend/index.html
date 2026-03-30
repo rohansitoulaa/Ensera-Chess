@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Ensera Chess</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/icon.svg" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+      }
+
+      #root {
+        min-height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="module">
+      import { mount, unmount } from "/src/entry.tsx";
+
+      const root = document.getElementById("root");
+      const params = new URLSearchParams(location.search);
+      const instanceId = params.get("instanceId") || undefined;
+
+      let cleanup = null;
+
+      function showError(message) {
+        root.innerHTML =
+          '<div style="padding:12px;color:#b91c1c;font-family:ui-sans-serif">' +
+          message +
+          "</div>";
+      }
+
+      const isStandalone = window.parent === window;
+
+      if (isStandalone) {
+        const banner = document.createElement("div");
+        banner.textContent = "DEV MODE";
+        banner.style.cssText =
+          "position:fixed;top:0;left:0;right:0;z-index:99999;padding:4px 12px;" +
+          "background:#f59e0b;color:#000;font:600 12px/1.4 ui-sans-serif;text-align:center;";
+        document.body.prepend(banner);
+
+        const devCtx = {
+          userId: "dev-user",
+          workspaceId: "dev-workspace",
+          spaceId: "dev-space",
+          instanceId: instanceId || "dev-instance",
+          featureSlug: "ensera-chess",
+          apiBase: "http://localhost:8011/api",
+          token: "",
+        };
+
+        try {
+          cleanup = await mount(root, devCtx);
+        } catch (error) {
+          showError("Feature crashed: " + (error?.message || error));
+        }
+      } else {
+        window.parent.postMessage({ type: "ENSERA_READY", instanceId }, "*");
+
+        window.addEventListener("message", async (event) => {
+          const message = event.data;
+          if (!message || typeof message !== "object") return;
+
+          if (message.type === "ENSERA_INIT") {
+            if (
+              instanceId &&
+              message.instanceId &&
+              message.instanceId !== instanceId
+            ) {
+              return;
+            }
+
+            const payload = message.payload || {};
+            const ctx = payload.ctx;
+            const token = payload.token;
+
+            if (!ctx) {
+              showError("Missing ctx from Core");
+              return;
+            }
+
+            try {
+              cleanup?.();
+              cleanup = await mount(root, { ...ctx, token });
+            } catch (error) {
+              showError("Feature crashed: " + (error?.message || error));
+            }
+            return;
+          }
+
+          if (message.type === "ENSERA_SHUTDOWN") {
+            if (
+              instanceId &&
+              message.instanceId &&
+              message.instanceId !== instanceId
+            ) {
+              return;
+            }
+
+            try {
+              cleanup?.();
+              cleanup = null;
+              await unmount?.();
+            } catch {}
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

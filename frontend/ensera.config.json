@@ -1,0 +1,15 @@
+{
+  "type": "panel",
+  "slug": "ensera-chess",
+  "name": "Ensera Chess",
+  "frontend": {
+    "root": "/features/ensera-chess/frontend",
+    "entry": "./src/entry.tsx",
+    "devPort": 5173
+  },
+  "backend": {
+    "port": 8011
+  },
+  "permissions": [],
+  "sandbox": false
+}
